@@ -1,0 +1,74 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "编译（生成 library.exe）",
+            "type": "process",
+            "command": "D:/softwares/vscode/C++/msys64/ucrt64/bin/g++.exe",
+            "args": [
+                "-std=c++11",
+                "-Wall",
+                "-Wextra",
+                "-O2",
+                "-static",
+                "main.cpp",
+                "common.cpp",
+                "book.cpp",
+                "reader.cpp",
+                "borrow.cpp",
+                "stat.cpp",
+                "sys.cpp",
+                "-o",
+                "library.exe"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}/code",
+                "env": {
+                    "PATH": "D:\\softwares\\vscode\\C++\\msys64\\ucrt64\\bin;D:\\softwares\\vscode\\C++\\msys64\\usr\\bin;${env:PATH}"
+                }
+            },
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": ["$gcc"],
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared",
+                "clear": true
+            },
+            "detail": "用 D 盘 MSYS2 UCRT64 的 g++ 编译 7 个 .cpp，静态链接生成 code/library.exe"
+        },
+        {
+            "label": "运行（集成终端）",
+            "type": "shell",
+            "command": ".\\library.exe",
+            "options": {
+                "cwd": "${workspaceFolder}/code"
+            },
+            "dependsOn": ["编译（生成 library.exe）"],
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated",
+                "focus": true
+            },
+            "problemMatcher": [],
+            "detail": "先编译，再在集成终端运行；终端会自动聚焦，可直接用键盘输入菜单项"
+        },
+        {
+            "label": "运行（外部控制台窗口）",
+            "type": "process",
+            "command": "cmd.exe",
+            "args": ["/c", "start", "", "cmd", "/k", "library.exe"],
+            "options": {
+                "cwd": "${workspaceFolder}/code"
+            },
+            "dependsOn": ["编译（生成 library.exe）"],
+            "presentation": {
+                "reveal": "never"
+            },
+            "problemMatcher": [],
+            "detail": "先编译，再另开一个 Windows 控制台窗口运行，程序结束后窗口保留"
+        }
+    ]
+}

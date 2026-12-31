@@ -1,0 +1,16 @@
+{
+    // 项目级设置，只在本工作区生效；不改动 VS Code 的全局用户设置，也不写入 C 盘
+    "files.encoding": "utf8bom",
+    "files.autoGuessEncoding": true,
+    "C_Cpp.default.compilerPath": "D:/softwares/vscode/C++/msys64/ucrt64/bin/g++.exe",
+    "C_Cpp.default.intelliSenseMode": "windows-gcc-x64",
+    "terminal.integrated.env.windows": {
+        "PATH": "D:\\softwares\\vscode\\C++\\msys64\\ucrt64\\bin;D:\\softwares\\vscode\\C++\\msys64\\usr\\bin;${env:PATH}"
+    },
+    "[cpp]": {
+        "editor.tabSize": 4
+    },
+    "[c]": {
+        "editor.tabSize": 4
+    }
+}

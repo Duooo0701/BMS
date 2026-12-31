@@ -1,0 +1,24 @@
+{
+    "configurations": [
+        {
+            "name": "Win32-GCC-UCRT64",
+            "includePath": [
+                "${workspaceFolder}/code",
+                "${default}"
+            ],
+            "defines": [
+                "_DEBUG",
+                "UNICODE",
+                "_UNICODE"
+            ],
+            "compilerPath": "D:/softwares/vscode/C++/msys64/ucrt64/bin/g++.exe",
+            "cStandard": "c17",
+            "cppStandard": "c++17",
+            "intelliSenseMode": "windows-gcc-x64",
+            "compilerArgs": [
+                "-std=c++11"
+            ]
+        }
+    ],
+    "version": 4
+}
